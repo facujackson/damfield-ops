@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Damfield · Plan de Acción</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#F1F5F9;color:#0F172A;min-height:100vh}
+nav{background:#1A3A5C;display:flex;align-items:center;padding:0 24px;position:sticky;top:0;z-index:100;height:52px}
+.brand{font-size:15px;font-weight:600;color:#fff;margin-right:28px;letter-spacing:-.3px}
+.brand span{opacity:.45;font-weight:400}
+.tabs{display:flex;height:100%}
+.tab{padding:0 16px;font-size:13px;font-weight:500;color:rgba(255,255,255,.5);cursor:pointer;border-bottom:2px solid transparent;display:flex;align-items:center;transition:all .15s}
+.tab.on{color:#fff;border-bottom-color:#60A5FA}
+.nav-r{margin-left:auto;display:flex;gap:8px;align-items:center}
+.nav-btn{padding:6px 14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:7px;color:#fff;font-size:12px;font-family:inherit;cursor:pointer}
+.nav-btn:hover{background:rgba(255,255,255,.2)}
+.sync-indicator{display:flex;align-items:center;gap:6px;font-size:12px;color:rgba(255,255,255,.6)}
+.sync-dot{width:7px;height:7px;border-radius:50%;background:#22C55E}
+.sync-dot.err{background:#EF4444}
+.sync-dot.loading{background:#F59E0B;animation:blink .8s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.page{display:none;padding:24px;max-width:1080px;margin:0 auto}
+.page.on{display:block}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.metric{background:#fff;border:0.5px solid #E2E8F0;border-radius:12px;padding:16px 18px}
+.metric-n{font-size:28px;font-weight:600;color:#0F172A}
+.metric-l{font-size:12px;color:#94A3B8;margin-top:4px}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.fbtn{padding:6px 14px;border:0.5px solid #CBD5E1;border-radius:20px;background:#fff;font-size:12px;color:#475569;cursor:pointer;font-family:inherit;white-space:nowrap}
+.fbtn.on{background:#1A3A5C;color:#fff;border-color:#1A3A5C}
+input.search{padding:7px 12px;border:0.5px solid #CBD5E1;border-radius:8px;font-size:13px;font-family:inherit;outline:none;background:#fff;width:180px}
+input.search:focus{border-color:#2563EB}
+.add-btn{margin-left:auto;padding:8px 18px;background:#2563EB;border:none;border-radius:8px;color:#fff;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit}
+table{width:100%;border-collapse:collapse;background:#fff;border:0.5px solid #E2E8F0;border-radius:12px;overflow:hidden}
+th{padding:10px 14px;font-size:11px;font-weight:500;color:#94A3B8;text-align:left;text-transform:uppercase;letter-spacing:.05em;border-bottom:0.5px solid #E2E8F0;background:#F8FAFC;white-space:nowrap}
+td{padding:11px 14px;font-size:13px;border-bottom:0.5px solid #F1F5F9;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#FAFBFF}
+.tn{font-weight:500;color:#0F172A}
+.td2{font-size:11px;color:#94A3B8;margin-top:2px;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pb{display:inline-flex;align-items:center;font-size:11px;font-weight:500;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.p5{background:#FEE2E2;color:#991B1B}.p4{background:#FEF3C7;color:#92400E}
+.p3{background:#DCFCE7;color:#166534}.p2{background:#DBEAFE;color:#1E40AF}.p1{background:#F1F5F9;color:#64748B}
+.sb{display:inline-block;font-size:11px;padding:3px 8px;border-radius:6px;font-weight:500}
+.s0{background:#FEF9EC;color:#92400E}.s1{background:#DBEAFE;color:#1E40AF}.s2{background:#DCFCE7;color:#166534}
+.pw{display:flex;align-items:center;gap:8px}
+.pb2{flex:1;height:5px;background:#F1F5F9;border-radius:3px;overflow:hidden;min-width:50px}
+.pf{height:100%;background:#16A34A;border-radius:3px}
+.pt{font-size:11px;color:#94A3B8;width:30px;text-align:right}
+.ib{width:28px;height:28px;border:0.5px solid #E2E8F0;border-radius:6px;background:#fff;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.ib.del:hover{background:#FEE2E2;border-color:#FECACA}
+.utag{font-size:11px;padding:2px 8px;border-radius:4px;background:#F1F5F9;color:#475569;border:0.5px solid #E2E8F0}
+.empty{text-align:center;padding:52px;color:#94A3B8;font-size:13px}
+.mbg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;align-items:center;justify-content:center;padding:20px}
+.mbg.on{display:flex}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:540px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:0.5px solid #E2E8F0}
+.mt{font-size:16px;font-weight:600}
+.mc{width:30px;height:30px;border:none;background:#F1F5F9;border-radius:6px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.mb{padding:20px}
+.fr{margin-bottom:14px}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+label{font-size:12px;font-weight:500;color:#475569;margin-bottom:5px;display:block}
+input,select,textarea{width:100%;padding:9px 12px;border:0.5px solid #CBD5E1;border-radius:8px;font-size:13px;font-family:inherit;color:#0F172A;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#2563EB}
+textarea{min-height:68px;resize:vertical}
+.mf{padding:14px 20px;border-top:0.5px solid #E2E8F0;display:flex;gap:8px;justify-content:flex-end}
+.bcn{padding:9px 18px;border:0.5px solid #CBD5E1;border-radius:8px;background:#fff;font-size:13px;color:#475569;cursor:pointer;font-family:inherit}
+.bsv{padding:9px 18px;background:#2563EB;border:none;border-radius:8px;color:#fff;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit}
+.bsv:disabled{opacity:.5;cursor:not-allowed}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:#fff;border:0.5px solid #E2E8F0;border-radius:12px;overflow:hidden}
+.ph{padding:14px 18px;border-bottom:0.5px solid #E2E8F0;background:#F8FAFC}
+.pt2{font-size:13px;font-weight:500}
+.ps{font-size:11px;color:#94A3B8;margin-top:2px}
+.pb3{padding:16px 18px}
+textarea.raw{width:100%;padding:10px 12px;border:0.5px solid #CBD5E1;border-radius:8px;font-size:13px;font-family:inherit;resize:vertical;min-height:80px;outline:none}
+textarea.raw:focus{border-color:#2563EB}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}
+.chip{font-size:11px;padding:4px 10px;border:0.5px solid #CBD5E1;border-radius:20px;color:#475569;cursor:pointer;background:#fff;font-family:inherit}
+.chip:hover{border-color:#2563EB;color:#2563EB}
+.pbtn{width:100%;padding:10px;background:#2563EB;border:none;border-radius:8px;color:#fff;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;margin-top:8px}
+.pbtn:disabled{opacity:.5;cursor:not-allowed}
+.pc{border:0.5px solid #E2E8F0;border-radius:10px;overflow:hidden;margin-top:14px}
+.pch{padding:10px 14px;background:#F8FAFC;display:flex;justify-content:space-between;align-items:center;border-bottom:0.5px solid #E2E8F0;font-size:12px;font-weight:500;color:#475569}
+.pok{font-size:11px;color:#16A34A}
+.pfg{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#E2E8F0}
+.pf2{background:#fff;padding:10px 12px}
+.pf2.full{grid-column:1/-1}
+.pfl{font-size:10px;color:#94A3B8;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.pfi{width:100%;border:none;font-size:13px;color:#0F172A;font-family:inherit;background:transparent;outline:none;padding:0}
+.pfs{width:100%;border:none;font-size:13px;color:#0F172A;background:transparent;outline:none;padding:0;cursor:pointer;font-family:inherit}
+.pfa{padding:12px 14px;border-top:0.5px solid #E2E8F0;display:flex;gap:8px}
+.badd{flex:2;padding:9px;background:#16A34A;border:none;border-radius:7px;color:#fff;font-size:12px;font-weight:500;cursor:pointer;font-family:inherit}
+.bdsc{flex:1;padding:9px;border:0.5px solid #CBD5E1;border-radius:7px;background:#fff;font-size:12px;color:#475569;cursor:pointer;font-family:inherit}
+.ra{display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 0}
+.rtimer{font-size:20px;font-weight:600;color:#0F172A;font-variant-numeric:tabular-nums}
+.rbtn{width:60px;height:60px;border-radius:50%;border:none;background:#2563EB;color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.rbtn.rec{background:#DC2626;animation:pulse 1.2s ease infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.rst{font-size:12px;color:#94A3B8;text-align:center}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(10px);background:#1A3A5C;color:#fff;font-size:13px;padding:10px 20px;border-radius:999px;opacity:0;transition:all .25s;pointer-events:none;z-index:300;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:640px){.metrics{grid-template-columns:1fr 1fr}.cg{grid-template-columns:1fr}.fr2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="brand">Damfield <span>· ops</span></div>
+  <div class="tabs">
+    <div class="tab on" onclick="showPage('plan',this)">Plan de acción</div>
+    <div class="tab" onclick="showPage('carga',this)">⚡ Carga rápida</div>
+  </div>
+  <div class="nav-r">
+    <div class="sync-indicator"><div class="sync-dot loading" id="sdot"></div><span id="slbl">Conectando...</span></div>
+    <button class="nav-btn" onclick="loadTasks()">↻ Sincronizar</button>
+  </div>
+</nav>
+
+<div class="page on" id="page-plan">
+  <div class="metrics">
+    <div class="metric"><div class="metric-n" id="m-total">—</div><div class="metric-l">Total tareas</div></div>
+    <div class="metric"><div class="metric-n" id="m-pend" style="color:#D97706">—</div><div class="metric-l">Pendientes</div></div>
+    <div class="metric"><div class="metric-n" id="m-crit" style="color:#DC2626">—</div><div class="metric-l">Críticas P5</div></div>
+    <div class="metric"><div class="metric-n" id="m-done" style="color:#16A34A">—</div><div class="metric-l">Completadas</div></div>
+  </div>
+  <div class="toolbar">
+    <button class="fbtn on" onclick="setF('todas',this)">Todas</button>
+    <button class="fbtn" onclick="setF('Torneos',this)">Torneos</button>
+    <button class="fbtn" onclick="setF('Academias',this)">Academias</button>
+    <button class="fbtn" onclick="setF('Gastronomia',this)">Gastronomia</button>
+    <button class="fbtn" onclick="setF('Eventos Propios',this)">Eventos Propios</button>
+    <button class="fbtn" onclick="setF('Eventos Corporativos',this)">Ev. Corporativos</button>
+    <button class="fbtn" onclick="setF('Eventos Infantiles / Institucionales',this)">Ev. Infantiles</button>
+    <button class="fbtn" onclick="setF('SportClub',this)">SportClub</button>
+    <button class="fbtn" onclick="setF('Alquileres',this)">Alquileres</button>
+    <button class="fbtn" onclick="setF('Turismo (Splash Park)',this)">Turismo</button>
+    <button class="fbtn" onclick="setF('Alianzas',this)">Alianzas</button>
+    <button class="fbtn" onclick="setF('Residencial',this)">Residencial</button>
+    <button class="fbtn" onclick="setF('General',this)">General</button>
+    <input class="search" type="text" placeholder="Buscar..." id="srch" oninput="render()">
+    <button class="add-btn" onclick="openModal()">+ Nueva tarea</button>
+  </div>
+  <div id="tw"><div class="empty">Conectando con Supabase...</div></div>
+</div>
+
+<div class="page" id="page-carga">
+  <div class="cg">
+    <div class="panel">
+      <div class="ph"><div class="pt2">🎙 Grabar audio</div><div class="ps">Hablá y la IA transcribe y parsea</div></div>
+      <div class="pb3">
+        <div class="ra">
+          <div class="rtimer" id="rtimer">0:00</div>
+          <button class="rbtn" id="rbtn" onclick="toggleRec()">🎤</button>
+          <div class="rst" id="rst">Presioná para grabar</div>
+        </div>
+        <div id="tarea-audio" style="display:none">
+          <label>Transcripción</label>
+          <textarea class="raw" id="ttext" rows="3"></textarea>
+          <button class="pbtn" onclick="parseIt('ttext')">✦ Parsear al plan</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph"><div class="pt2">✍️ Escribir tarea</div><div class="ps">Texto libre, la IA completa los campos</div></div>
+      <div class="pb3">
+        <textarea class="raw" id="rawt" placeholder="Ej: Hablar con Lucas sobre guardavidas, urgente para la semana que viene"></textarea>
+        <div class="chips">
+          <span class="chip" onclick="useChip(this)">Reunión pendiente con proveedor</span>
+          <span class="chip" onclick="useChip(this)">Armar presupuesto evento</span>
+          <span class="chip" onclick="useChip(this)">Revisar protocolo</span>
+        </div>
+        <button class="pbtn" id="pbtn" onclick="parseIt('rawt')">✦ Parsear con IA</button>
+        <div id="pr"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mbg" id="mbg" onclick="closeBg(event)">
+  <div class="modal">
+    <div class="mh"><div class="mt" id="mtitle">Nueva tarea</div><button class="mc" onclick="closeModal()">✕</button></div>
+    <div class="mb">
+      <div class="fr"><label>Tarea *</label><input id="f-tarea" placeholder="Título corto"></div>
+      <div class="fr"><label>Detalle</label><textarea id="f-det"></textarea></div>
+      <div class="fr2">
+        <div><label>Unidad de negocio</label>
+          <select id="f-uni">
+            <option value="">— Seleccionar —</option>
+            <option>Torneos</option><option>Academias</option><option>Gastronomia</option>
+            <option>Eventos Propios</option><option>Eventos Corporativos</option>
+            <option>Eventos Infantiles / Institucionales</option><option>SportClub</option>
+            <option>Alquileres</option><option>Turismo (Splash Park)</option>
+            <option>Alianzas</option><option>Residencial</option><option>General</option>
+          </select>
+        </div>
+        <div><label>Responsable</label>
+          <input id="f-resp" list="rl" placeholder="Nombre">
+          <datalist id="rl"><option value="Facu"><option value="Lucas"><option value="Dani"><option value="DIRECTORIO"></datalist>
+        </div>
+      </div>
+      <div class="fr2">
+        <div><label>Prioridad</label>
+          <select id="f-pri">
+            <option value="5">5 — Crítica</option><option value="4">4 — Alta</option>
+            <option value="3" selected>3 — Media</option><option value="2">2 — Normal</option><option value="1">1 — Baja</option>
+          </select>
+        </div>
+        <div><label>Fecha límite</label><input id="f-fecha" type="date"></div>
+      </div>
+      <div class="fr2">
+        <div><label>Estado</label>
+          <select id="f-est"><option value="Pendiente">Pendiente</option><option value="En proceso">En proceso</option><option value="Completada">Completada</option></select>
+        </div>
+        <div><label>Avance %</label>
+          <select id="f-av"><option value="0">0%</option><option value="25">25%</option><option value="50">50%</option><option value="75">75%</option><option value="100">100%</option></select>
+        </div>
+      </div>
+      <div class="fr"><label>Notas / Resolución</label><textarea id="f-not"></textarea></div>
+    </div>
+    <div class="mf"><button class="bcn" onclick="closeModal()">Cancelar</button><button class="bsv" id="bsv" onclick="saveTask()">Guardar</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+
+const SB_URL = 'https://qtcrvokmdlqzjtuwdmjb.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InF0Y3J2b2ttZGxxemp0dXdkbWpiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODAwNzI2MTAsImV4cCI6MjA5NTY0ODYxMH0.zIM5O_DZ_V3t3LmWBaVL_tuJEj8xlzasGsRtthH4EZs';
+const TABLE  = 'tareas';
+const UNITS  = ['Torneos','Academias','Gastronomia','Eventos Propios','Eventos Corporativos','Eventos Infantiles / Institucionales','SportClub','Alquileres','Turismo (Splash Park)','Alianzas','Residencial','General'];
+const PRI    = {5:'P5 Crítica',4:'P4 Alta',3:'P3 Media',2:'P2 Normal',1:'P1 Baja'};
+
+let tasks = [], editId = null, activeF = 'todas';
+
+const SB_HEADERS = {
+  'Content-Type': 'application/json',
+  'apikey': SB_KEY,
+  'Authorization': 'Bearer ' + SB_KEY,
+  'Prefer': 'return=representation'
+};
+
+async function sbFetch(path, method, body) {
+  method = method || 'GET';
+  var opts = { method: method, headers: SB_HEADERS };
+  if (body) opts.body = JSON.stringify(body);
+  var res = await fetch(SB_URL + '/rest/v1/' + path, opts);
+  if (!res.ok) {
+    var txt = await res.text();
+    throw new Error(txt);
+  }
+  if (method === 'DELETE' || res.status === 204) return null;
+  return res.json();
+}
+
+function syncState(state) {
+  var dot = document.getElementById('sdot');
+  var lbl = document.getElementById('slbl');
+  if (state === 'loading') {
+    dot.className = 'sync-dot loading';
+    lbl.textContent = 'Sincronizando...';
+  } else if (state === 'err') {
+    dot.className = 'sync-dot err';
+    lbl.textContent = 'Error de conexión';
+  } else {
+    dot.className = 'sync-dot';
+    lbl.textContent = 'Conectado ✓';
+  }
+}
+
+async function loadTasks() {
+  syncState('loading');
+  try {
+    tasks = await sbFetch(TABLE + '?order=prioridad.desc&select=*');
+    if (!tasks) tasks = [];
+    syncState('ok');
+    metrics();
+    render();
+  } catch(e) {
+    syncState('err');
+    showToast('Error al cargar: ' + e.message);
+    document.getElementById('tw').innerHTML = '<div class="empty">Error al conectar. Revisá tu conexión e intentá de nuevo.</div>';
+  }
+}
+
+async function saveTask() {
+  var tarea = document.getElementById('f-tarea').value.trim();
+  if (!tarea) { showToast('La tarea no puede estar vacía'); return; }
+  var d = {
+    tarea: tarea,
+    detalle: document.getElementById('f-det').value.trim(),
+    unidad: document.getElementById('f-uni').value,
+    responsable: document.getElementById('f-resp').value.trim(),
+    prioridad: parseInt(document.getElementById('f-pri').value),
+    fecha: document.getElementById('f-fecha').value || null,
+    estado: document.getElementById('f-est').value,
+    avance: parseInt(document.getElementById('f-av').value),
+    notas: document.getElementById('f-not').value.trim(),
+    creado: new Date().toLocaleDateString('es-AR')
+  };
+  document.getElementById('bsv').disabled = true;
+  syncState('loading');
+  try {
+    if (editId) {
+      await sbFetch(TABLE + '?id=eq.' + editId, 'PATCH', d);
+      var i = tasks.findIndex(function(t){ return t.id === editId; });
+      if (i > -1) tasks[i] = Object.assign({}, tasks[i], d);
+      showToast('Tarea actualizada ✓');
+    } else {
+      var res = await sbFetch(TABLE, 'POST', d);
+      var newTask = Array.isArray(res) ? res[0] : res;
+      if (newTask) tasks.push(newTask);
+      showToast('Tarea agregada ✓');
+    }
+    syncState('ok'); metrics(); render(); closeModal();
+  } catch(e) {
+    syncState('err');
+    showToast('Error al guardar: ' + e.message);
+  }
+  document.getElementById('bsv').disabled = false;
+}
+
+async function delTask(id) {
+  if (!confirm('¿Eliminar esta tarea?')) return;
+  syncState('loading');
+  try {
+    await sbFetch(TABLE + '?id=eq.' + id, 'DELETE');
+    tasks = tasks.filter(function(t){ return t.id !== id; });
+    syncState('ok'); metrics(); render(); showToast('Tarea eliminada');
+  } catch(e) {
+    syncState('err'); showToast('Error al eliminar');
+  }
+}
+
+async function addParsed() {
+  var d = {
+    tarea: document.getElementById('pp-t').value,
+    detalle: document.getElementById('pp-d').value,
+    unidad: document.getElementById('pp-u').value,
+    responsable: document.getElementById('pp-r').value,
+    prioridad: parseInt(document.getElementById('pp-p').value),
+    fecha: document.getElementById('pp-f').value || null,
+    estado: 'Pendiente',
+    avance: 0,
+    notas: '',
+    creado: new Date().toLocaleDateString('es-AR')
+  };
+  syncState('loading');
+  try {
+    var res = await sbFetch(TABLE, 'POST', d);
+    var newTask = Array.isArray(res) ? res[0] : res;
+    if (newTask) tasks.push(newTask);
+    syncState('ok'); metrics(); render();
+    document.getElementById('pr').innerHTML = '';
+    document.getElementById('rawt').value = '';
+    showToast('Tarea agregada al plan ✓');
+    document.querySelectorAll('.tab')[0].click();
+  } catch(e) {
+    syncState('err'); showToast('Error al guardar');
+  }
+}
+
+function metrics() {
+  document.getElementById('m-total').textContent = tasks.length;
+  document.getElementById('m-pend').textContent = tasks.filter(function(t){ return t.estado !== 'Completada'; }).length;
+  document.getElementById('m-crit').textContent = tasks.filter(function(t){ return Number(t.prioridad) === 5; }).length;
+  document.getElementById('m-done').textContent = tasks.filter(function(t){ return t.estado === 'Completada'; }).length;
+}
+
+function setF(f, el) {
+  activeF = f;
+  document.querySelectorAll('.fbtn').forEach(function(b){ b.classList.remove('on'); });
+  el.classList.add('on');
+  render();
+}
+
+function render() {
+  var q = document.getElementById('srch').value.toLowerCase();
+  var list = tasks.filter(function(t) {
+    var mf = activeF === 'todas' || t.unidad === activeF;
+    var ms = !q || (t.tarea||'').toLowerCase().includes(q) || (t.detalle||'').toLowerCase().includes(q) || (t.responsable||'').toLowerCase().includes(q);
+    return mf && ms;
+  }).sort(function(a,b){ return Number(b.prioridad) - Number(a.prioridad); });
+
+  if (!list.length) {
+    document.getElementById('tw').innerHTML = '<div class="empty">No hay tareas. ¡Agregá la primera!</div>';
+    return;
+  }
+  var pCls = {5:'p5',4:'p4',3:'p3',2:'p2',1:'p1'};
+  var sCls = {'Pendiente':'s0','En proceso':'s1','Completada':'s2'};
+  var rows = list.map(function(t) {
+    var p = Number(t.prioridad), av = Number(t.avance) || 0;
+    var fd = t.fecha ? new Date(t.fecha).toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'}) : '—';
+    return '<tr>'
+      + '<td><div class="tn">' + esc(t.tarea) + '</div><div class="td2">' + esc(t.detalle||'') + '</div></td>'
+      + '<td><span class="utag">' + esc(t.unidad||'—') + '</span></td>'
+      + '<td style="font-size:13px;color:#475569">' + esc(t.responsable||'—') + '</td>'
+      + '<td><span class="pb ' + (pCls[p]||'p1') + '">' + (PRI[p]||'P'+p) + '</span></td>'
+      + '<td style="font-size:12px;color:#64748B">' + fd + '</td>'
+      + '<td><div class="pw"><div class="pb2"><div class="pf" style="width:' + av + '%"></div></div><span class="pt">' + av + '%</span></div></td>'
+      + '<td><span class="sb ' + (sCls[t.estado]||'s0') + '">' + esc(t.estado||'Pendiente') + '</span></td>'
+      + '<td><button class="ib" onclick="openModal('' + t.id + '')" title="Editar">✏️</button> '
+      + '<button class="ib del" onclick="delTask('' + t.id + '')" title="Eliminar">🗑</button></td>'
+      + '</tr>';
+  }).join('');
+  document.getElementById('tw').innerHTML = '<table><thead><tr><th>Tarea</th><th>Unidad</th><th>Responsable</th><th>Prioridad</th><th>Fecha</th><th>Avance</th><th>Estado</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>';
+}
+
+function openModal(id) {
+  editId = id || null;
+  document.getElementById('mtitle').textContent = id ? 'Editar tarea' : 'Nueva tarea';
+  var t = id ? (tasks.find(function(x){ return x.id === id; }) || {}) : {};
+  document.getElementById('f-tarea').value = t.tarea || '';
+  document.getElementById('f-det').value   = t.detalle || '';
+  document.getElementById('f-uni').value   = t.unidad || '';
+  document.getElementById('f-resp').value  = t.responsable || '';
+  document.getElementById('f-pri').value   = t.prioridad || '3';
+  document.getElementById('f-fecha').value = t.fecha || '';
+  document.getElementById('f-est').value   = t.estado || 'Pendiente';
+  document.getElementById('f-av').value    = t.avance || '0';
+  document.getElementById('f-not').value   = t.notas || '';
+  document.getElementById('mbg').classList.add('on');
+}
+function closeModal() { document.getElementById('mbg').classList.remove('on'); editId = null; }
+function closeBg(e) { if (e.target === document.getElementById('mbg')) closeModal(); }
+
+function showPage(name, el) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('on'); });
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('on'); });
+  document.getElementById('page-' + name).classList.add('on');
+  el.classList.add('on');
+}
+
+async function parseIt(srcId) {
+  var raw = document.getElementById(srcId).value.trim();
+  if (!raw) return;
+  var btn = srcId === 'rawt' ? document.getElementById('pbtn') : null;
+  if (btn) btn.disabled = true;
+  try {
+    var res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 600,
+        system: 'Parseá la descripción de una tarea al formato de Damfield. Unidades válidas: ' + UNITS.join(', ') + '. Responsables: Facu, Lucas, Dani, DIRECTORIO. Respondé SOLO con JSON sin markdown: {"tarea":"título corto","detalle":"qué hacer","unidad":"...","responsable":"...","prioridad":1-5,"fecha":"YYYY-MM-DD o vacío","razon":"por qué esa prioridad"}',
+        messages: [{role: 'user', content: raw}]
+      })
+    });
+    var data = await res.json();
+    var text = data.content.map(function(i){ return i.text || ''; }).join('');
+    var p = JSON.parse(text.replace(/```json|```/g, '').trim());
+    renderParsed(p);
+  } catch(e) {
+    showToast('Error al parsear. Intentá de nuevo.');
+  }
+  if (btn) btn.disabled = false;
+}
+
+function renderParsed(p) {
+  var PL = {5:'🔴 P5 Crítica',4:'🟠 P4 Alta',3:'🟡 P3 Media',2:'🔵 P2 Normal',1:'⚪ P1 Baja'};
+  var unitOpts = UNITS.map(function(u){ return '<option' + (u === p.unidad ? ' selected' : '') + '>' + u + '</option>'; }).join('');
+  var priOpts = [5,4,3,2,1].map(function(n){ return '<option value="' + n + '"' + (n == p.prioridad ? ' selected' : '') + '>' + PL[n] + '</option>'; }).join('');
+  document.getElementById('pr').innerHTML =
+    '<div class="pc">'
+    + '<div class="pch"><span>Tarea parseada — editá si hace falta</span><span class="pok">✓ lista</span></div>'
+    + '<div class="pfg">'
+    + '<div class="pf2 full"><div class="pfl">Tarea</div><input class="pfi" id="pp-t" value="' + esc(p.tarea) + '"></div>'
+    + '<div class="pf2 full"><div class="pfl">Detalle</div><input class="pfi" id="pp-d" value="' + esc(p.detalle) + '"></div>'
+    + '<div class="pf2"><div class="pfl">Unidad</div><select class="pfs" id="pp-u">' + unitOpts + '</select></div>'
+    + '<div class="pf2"><div class="pfl">Responsable</div><input class="pfi" id="pp-r" value="' + esc(p.responsable||'') + '"></div>'
+    + '<div class="pf2"><div class="pfl">Prioridad</div><select class="pfs" id="pp-p">' + priOpts + '</select></div>'
+    + '<div class="pf2"><div class="pfl">Fecha</div><input class="pfi" id="pp-f" type="date" value="' + esc(p.fecha||'') + '"></div>'
+    + (p.razon ? '<div class="pf2 full"><div class="pfl">Nota IA</div><div style="font-size:12px;color:#94A3B8;font-style:italic">' + esc(p.razon) + '</div></div>' : '')
+    + '</div>'
+    + '<div class="pfa"><button class="bdsc" onclick="document.getElementById('pr').innerHTML=''">Descartar</button><button class="badd" onclick="addParsed()">✓ Agregar al plan</button></div>'
+    + '</div>';
+}
+
+var mr = null, chunks = [], recInt = null, recSec = 0, isRec = false;
+async function toggleRec() {
+  if (!isRec) {
+    try {
+      var stream = await navigator.mediaDevices.getUserMedia({audio: true});
+      mr = new MediaRecorder(stream); chunks = [];
+      mr.ondataavailable = function(e){ chunks.push(e.data); };
+      mr.onstop = processAudio; mr.start(); isRec = true; recSec = 0;
+      recInt = setInterval(function(){
+        recSec++;
+        var m = Math.floor(recSec/60), s = recSec % 60;
+        document.getElementById('rtimer').textContent = m + ':' + (s < 10 ? '0' : '') + s;
+      }, 1000);
+      document.getElementById('rbtn').classList.add('rec');
+      document.getElementById('rbtn').textContent = '⏹';
+      document.getElementById('rst').textContent = 'Grabando... presioná para detener';
+    } catch(e) { showToast('No se pudo acceder al micrófono'); }
+  } else {
+    mr.stop(); mr.stream.getTracks().forEach(function(t){ t.stop(); });
+    clearInterval(recInt); isRec = false;
+    document.getElementById('rbtn').classList.remove('rec');
+    document.getElementById('rbtn').textContent = '🎤';
+    document.getElementById('rst').textContent = 'Procesando...';
+  }
+}
+
+async function processAudio() {
+  var blob = new Blob(chunks, {type: 'audio/webm'});
+  var b64 = await new Promise(function(r){
+    var rd = new FileReader();
+    rd.onloadend = function(){ r(rd.result); };
+    rd.readAsDataURL(blob);
+  });
+  try {
+    var res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514', max_tokens: 300,
+        messages: [{role: 'user', content: [
+          {type: 'text', text: 'Transcribí exactamente lo que dice este audio. Solo la transcripción, nada más.'},
+          {type: 'document', source: {type: 'base64', media_type: 'audio/webm', data: b64.split(',')[1]}}
+        ]}]
+      })
+    });
+    var data = await res.json();
+    document.getElementById('ttext').value = (data.content && data.content[0]) ? data.content[0].text : '';
+    document.getElementById('tarea-audio').style.display = 'block';
+    document.getElementById('rst').textContent = 'Transcripción lista.';
+    document.getElementById('rtimer').textContent = '0:00';
+  } catch(e) { document.getElementById('rst').textContent = 'Error al transcribir.'; }
+}
+
+function useChip(el) { document.getElementById('rawt').value = el.textContent; }
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  setTimeout(function(){ t.classList.remove('on'); }, 2800);
+}
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('rawt').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) parseIt('rawt');
+  });
+  loadTasks();
+});
+
+</script>
+</body>
+</html>
